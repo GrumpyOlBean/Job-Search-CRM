@@ -1,8 +1,8 @@
 package com.grumpy.job_search_crm.exception;
 
-public class EmptyCompanyNameException extends RuntimeException {
+public class CompanyEmptyNameException extends RuntimeException {
 
-    public EmptyCompanyNameException() {
+    public CompanyEmptyNameException() {
         super("Company name cannot be null or empty");
     }
 

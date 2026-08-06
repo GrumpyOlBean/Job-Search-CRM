@@ -44,7 +44,7 @@ public class CompanyController {
     }
     
     @PostMapping
-    public Company createCompany(@Valid@RequestBody Company company) {
+    public Company createCompany(@Valid @RequestBody Company company) {
         return companyService.CreateCompany(company);
     }
     

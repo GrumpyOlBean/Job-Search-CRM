@@ -1,13 +1,15 @@
 package com.grumpy.job_search_crm.company.service;
 
-import com.grumpy.job_search_crm.company.entity.Company;
-import com.grumpy.job_search_crm.company.repository.CompanyRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
+import com.grumpy.job_search_crm.company.entity.Company;
+import com.grumpy.job_search_crm.company.repository.CompanyRepository;
+import com.grumpy.job_search_crm.recruiter.entity.Recruiter;
+
 import com.grumpy.job_search_crm.exception.CompanyNotFoundException;
 import com.grumpy.job_search_crm.exception.DuplicateCompanyException;
-import com.grumpy.job_search_crm.exception.EmptyCompanyNameException;
+import com.grumpy.job_search_crm.exception.CompanyEmptyNameException;
 import com.grumpy.job_search_crm.exception.CompanyIdDoesNotExistException;
 
 
@@ -15,9 +17,11 @@ import com.grumpy.job_search_crm.exception.CompanyIdDoesNotExistException;
 public class CompanyService {
     
     private final CompanyRepository companyRepository;
+    private final List<Recruiter> recruiters;
 
-    public CompanyService(CompanyRepository companyRepository) {
+    public CompanyService(CompanyRepository companyRepository, List<Recruiter> recruiters) {
         this.companyRepository = companyRepository;
+        this.recruiters = recruiters;
     }
 
     public List<Company> getCompanies() {
@@ -32,6 +36,11 @@ public class CompanyService {
             .orElseThrow(() -> new CompanyNotFoundException(id));
     }
 
+    public List<Recruiter> getRecruitersByCompanyID(Long companyId) {
+        Company company = getCompanyByID(companyId);
+        return company.getRecruiters();
+    }
+
     /*
     public Company getCompanyByName(String name) {
         if (name == null || name.isEmpty()) {
@@ -44,7 +53,7 @@ public class CompanyService {
 
     public Company CreateCompany(Company company) {
         if (company.getName() == null || company.getName().isEmpty()) {
-            throw new EmptyCompanyNameException();
+            throw new CompanyEmptyNameException();
         }
 
         if (companyRepository.findByName(company.getName()).isPresent()) {

@@ -15,6 +15,9 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+        /* Company Exceptions
+         *
+         */
         @ExceptionHandler(MethodArgumentTypeMismatchException.class)
         public ResponseEntity<ErrorResponse> handleMethodArgumentTypeMismatch(
                 MethodArgumentTypeMismatchException ex,
@@ -108,6 +111,28 @@ public class GlobalExceptionHandler {
                         return ResponseEntity
                                 .status(HttpStatus.BAD_REQUEST)
                                 .body(errorResponse);
-                }
+        }
+
+
+        /* Recruiter Exceptions 
+         *
+         */
+        @ExceptionHandler(RecruiterEmptyNameException.class)
+        public ResponseEntity<ErrorResponse> handleRecruiterEmptyName(
+                RecruiterEmptyNameException ex,
+                HttpServletRequest request
+        ) {
+                ErrorResponse errorResponse = new ErrorResponse(
+                        LocalDateTime.now(),
+                        400,
+                        "Recruiter Name is Required",
+                        ex.getMessage(),
+                        request.getRequestURI()
+                );
+
+                return ResponseEntity
+                        .status(HttpStatus.BAD_REQUEST)
+                        .body(errorResponse);
+        }
 
 }

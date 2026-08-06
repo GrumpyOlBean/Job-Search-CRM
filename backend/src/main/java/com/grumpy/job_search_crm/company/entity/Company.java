@@ -5,8 +5,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+
+import java.util.List;
+import com.grumpy.job_search_crm.recruiter.entity.Recruiter;
 
 @Entity
 public class Company {
@@ -14,6 +18,9 @@ public class Company {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @OneToMany(mappedBy = "company")
+    private List<Recruiter> recruiters;
 
     @NotBlank(message = "Company name is required")
     @Column(unique = true, nullable = false)
@@ -72,5 +79,13 @@ public class Company {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public List<Recruiter> getRecruiters() {
+        return recruiters;
+    }
+
+    public void setRecruiters(List<Recruiter> recruiters) {
+        this.recruiters = recruiters;
     }
 }
