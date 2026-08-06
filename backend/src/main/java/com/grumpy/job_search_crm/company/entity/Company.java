@@ -1,0 +1,76 @@
+package com.grumpy.job_search_crm.company.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+@Entity
+public class Company {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Company name is required")
+    @Column(unique = true, nullable = false)
+    private String name;
+
+    @Size(max = 255, message = "Website URL must be less than 255 characters")
+    private String website;
+    
+    @Size(max = 255, message = "Industry must be less than 255 characters")
+    private String industry;
+    
+    @Size(max = 255, message = "Location must be less than 255 characters")
+    private String location;
+
+    public Company() {
+    }
+
+    public Company(String name, String website, String industry, String location) {
+        this.name = name;
+        this.website = website;
+        this.industry = industry;
+        this.location = location;
+    }
+
+    public Long getId() {
+        return id;
+    }   
+
+    public String getName() {
+        return name;
+    }  
+
+    public String getWebsite() {
+        return website;
+    }
+
+    public String getIndustry() {
+        return industry;
+    }
+
+    public String getLocation() {
+        return location;
+    }  
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setWebsite(String website) {
+        this.website = website;
+    }
+
+    public void setIndustry(String industry) {
+        this.industry = industry;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+}

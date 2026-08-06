@@ -1,0 +1,87 @@
+package com.grumpy.job_search_crm.company.service;
+
+import com.grumpy.job_search_crm.company.entity.Company;
+import com.grumpy.job_search_crm.company.repository.CompanyRepository;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+import com.grumpy.job_search_crm.exception.CompanyNotFoundException;
+import com.grumpy.job_search_crm.exception.DuplicateCompanyException;
+import com.grumpy.job_search_crm.exception.EmptyCompanyNameException;
+import com.grumpy.job_search_crm.exception.CompanyIdDoesNotExistException;
+
+
+@Service
+public class CompanyService {
+    
+    private final CompanyRepository companyRepository;
+
+    public CompanyService(CompanyRepository companyRepository) {
+        this.companyRepository = companyRepository;
+    }
+
+    public List<Company> getCompanies() {
+        return companyRepository.findAll();
+    }
+
+    public Company getCompanyByID(Long id) {
+        if (id == null || id <= 0) {
+            throw new CompanyIdDoesNotExistException();
+        }
+        return companyRepository.findById(id)
+            .orElseThrow(() -> new CompanyNotFoundException(id));
+    }
+
+    /*
+    public Company getCompanyByName(String name) {
+        if (name == null || name.isEmpty()) {
+            throw new EmptyCompanyNameException();
+        }
+        return companyRepository.findByName(name)
+            .orElseThrow(() -> new CompanyNotFoundException(name));
+    }
+     */
+
+    public Company CreateCompany(Company company) {
+        if (company.getName() == null || company.getName().isEmpty()) {
+            throw new EmptyCompanyNameException();
+        }
+
+        if (companyRepository.findByName(company.getName()).isPresent()) {
+            throw new DuplicateCompanyException(company.getName());
+        }
+
+        return companyRepository.save(company);
+    }
+
+    public Company UpdateCompany(Long id, Company company) {
+        Company existingCompany = companyRepository.findById(id)
+                .orElseThrow(() -> new CompanyNotFoundException(id));
+
+        if(company.getName() != null) {
+            existingCompany.setName(company.getName());
+        }
+        if(company.getWebsite() != null) {
+            existingCompany.setWebsite(company.getWebsite());
+        }
+        if(company.getIndustry() != null) {
+            existingCompany.setIndustry(company.getIndustry());
+        }
+        if(company.getLocation() != null) {
+            existingCompany.setLocation(company.getLocation());
+        }
+
+        return companyRepository.save(existingCompany);
+    }
+
+    public Company deleteCompany(Long id) {
+        if (id == null || id <= 0) {
+            throw new CompanyIdDoesNotExistException();
+        }
+        Company existingCompany = companyRepository.findById(id)
+                .orElseThrow(() -> new CompanyNotFoundException(id));
+        companyRepository.delete(existingCompany);
+        
+        return existingCompany;
+    }
+}
