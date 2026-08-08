@@ -10,7 +10,9 @@ import com.grumpy.job_search_crm.company.service.CompanyService;
 
 
 import com.grumpy.job_search_crm.exception.RecruiterEmptyNameException;
+import com.grumpy.job_search_crm.exception.RecruiterNotFoundException;
 import com.grumpy.job_search_crm.exception.RecruiterAlreadyExistsException;
+import com.grumpy.job_search_crm.exception.RecruiterNotFoundException;
 
 import com.grumpy.job_search_crm.exception.CompanyIdDoesNotExistException;
 import com.grumpy.job_search_crm.exception.CompanyNotFoundException;
@@ -32,7 +34,7 @@ public class RecruiterService {
 
     public Recruiter getRecruiterByID(Long id) {
         return recruiterRepository.findById(id)
-            .orElseThrow(() -> new IllegalArgumentException("Recruiter not found"));
+            .orElseThrow(() -> new RecruiterNotFoundException(id));
     }
 
     public Recruiter createRecruiter(Recruiter recruiter) {
@@ -65,13 +67,13 @@ public class RecruiterService {
     }
 
     public Recruiter getRecruiter(Long id) {
-        return recruiterRepository.findById(id).orElseThrow(() 
-            -> new IllegalArgumentException("Recruiter not found"));
+        return recruiterRepository.findById(id)
+        .orElseThrow(() -> new RecruiterNotFoundException(id));
     }
 
     public Recruiter updateRecruiter(Long id, Recruiter recruiter) {
         Recruiter existingRecruiter = recruiterRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Recruiter not found"));
+                .orElseThrow(() -> new RecruiterNotFoundException(id));
 
         if (recruiter.getName() != null) {
             existingRecruiter.setName(recruiter.getName());
@@ -86,13 +88,47 @@ public class RecruiterService {
         return recruiterRepository.save(existingRecruiter);
     }
 
+    public Recruiter addExistingRecruiterToCompany(Long companyId, Long recruiterId) {
+        if (companyId == null || companyId <= 0) {
+            throw new CompanyIdDoesNotExistException();
+        }
+        Company existingCompany = companyService.getCompanyByID(companyId);
+
+        Recruiter existingRecruiter = recruiterRepository.findById(recruiterId)
+                .orElseThrow(() -> new RecruiterNotFoundException(recruiterId));
+
+        existingRecruiter.setCompany(existingCompany);
+        existingCompany.getRecruiters().add(existingRecruiter);
+
+        return recruiterRepository.save(existingRecruiter);
+    }
+
     public Recruiter deleteRecruiter(Long id) {
         Recruiter existingRecruiter = recruiterRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Recruiter not found"));
+                .orElseThrow(() -> new RecruiterNotFoundException(id));
         recruiterRepository.delete(existingRecruiter);
 
         return existingRecruiter;
     }
 
+    public Recruiter deleteRecruiterFromCompany(Long companyId, Long recruiterId) {
+        if (companyId == null || companyId <= 0) {
+            throw new CompanyIdDoesNotExistException();
+        }
+        Company existingCompany = companyService.getCompanyByID(companyId);
+
+        Recruiter existingRecruiter = recruiterRepository.findById(recruiterId)
+                .orElseThrow(() -> new RecruiterNotFoundException(recruiterId));
+
+        if (!existingRecruiter.getCompany().getId().equals(existingCompany.getId())) {
+            throw new IllegalArgumentException("Recruiter does not belong to the specified company");
+        }
+
+        existingRecruiter.setCompany(null);
+        existingCompany.getRecruiters().remove(existingRecruiter);
+        recruiterRepository.save(existingRecruiter);
+
+        return existingRecruiter;
+    }
 
 }

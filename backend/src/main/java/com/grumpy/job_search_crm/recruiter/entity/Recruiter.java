@@ -10,6 +10,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import com.grumpy.job_search_crm.company.entity.Company;
 
 @Entity
@@ -22,6 +24,7 @@ public class Recruiter {
 
     @ManyToOne
     @JoinColumn(name = "company_id", nullable = true)
+    @JsonBackReference
     private Company company;
 
     @Size(max = 255, message = "Recruiter name must be less than 255 characters")

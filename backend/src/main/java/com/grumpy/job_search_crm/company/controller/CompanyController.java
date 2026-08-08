@@ -48,12 +48,12 @@ public class CompanyController {
         return companyService.CreateCompany(company);
     }
     
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public Company updateCompanyData(@PathVariable Long id, @RequestBody Company company) {
         return companyService.UpdateCompany(id, company);
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public Company deleteCompany(@PathVariable Long id) {
         return companyService.deleteCompany(id);
     }

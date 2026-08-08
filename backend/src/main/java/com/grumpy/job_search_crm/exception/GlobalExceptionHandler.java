@@ -77,9 +77,9 @@ public class GlobalExceptionHandler {
                         .body(errorResponse);
         }
 
-        @ExceptionHandler(DuplicateCompanyException.class)
+        @ExceptionHandler(CompanyDuplicateException.class)
         public ResponseEntity<ErrorResponse> handleDuplicateCompany(
-                DuplicateCompanyException ex,
+                CompanyDuplicateException ex,
                 HttpServletRequest request
         ) {
                 ErrorResponse errorResponse = new ErrorResponse(
@@ -132,6 +132,41 @@ public class GlobalExceptionHandler {
 
                 return ResponseEntity
                         .status(HttpStatus.BAD_REQUEST)
+                        .body(errorResponse);
+        }
+
+        @ExceptionHandler(RecruiterNotFoundException.class)
+        public ResponseEntity<ErrorResponse> handleRecruiterNotFound(
+                RecruiterNotFoundException ex,
+                HttpServletRequest request
+        ) {
+                ErrorResponse errorResponse = new ErrorResponse(
+                        LocalDateTime.now(),
+                        404,
+                        "Recruiter Not Found",
+                        ex.getMessage(),
+                        request.getRequestURI()
+                );
+
+                return ResponseEntity
+                        .status(HttpStatus.NOT_FOUND)
+                        .body(errorResponse);
+        }
+
+        @ExceptionHandler(RecruiterAlreadyExistsException.class)
+        public ResponseEntity<ErrorResponse> handleRecruiterAlreadyExists(
+                RecruiterAlreadyExistsException ex,
+                HttpServletRequest request
+        ) {
+                ErrorResponse errorResponse = new ErrorResponse(
+                        LocalDateTime.now(),
+                        409,
+                        "Recruiter Already Exists",
+                        ex.getMessage(),
+                        request.getRequestURI()
+                );
+                return ResponseEntity
+                        .status(HttpStatus.CONFLICT)
                         .body(errorResponse);
         }
 

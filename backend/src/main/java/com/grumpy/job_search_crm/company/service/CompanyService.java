@@ -8,7 +8,7 @@ import com.grumpy.job_search_crm.company.repository.CompanyRepository;
 import com.grumpy.job_search_crm.recruiter.entity.Recruiter;
 
 import com.grumpy.job_search_crm.exception.CompanyNotFoundException;
-import com.grumpy.job_search_crm.exception.DuplicateCompanyException;
+import com.grumpy.job_search_crm.exception.CompanyDuplicateException;
 import com.grumpy.job_search_crm.exception.CompanyEmptyNameException;
 import com.grumpy.job_search_crm.exception.CompanyIdDoesNotExistException;
 
@@ -57,7 +57,7 @@ public class CompanyService {
         }
 
         if (companyRepository.findByName(company.getName()).isPresent()) {
-            throw new DuplicateCompanyException(company.getName());
+            throw new CompanyDuplicateException(company.getName());
         }
 
         return companyRepository.save(company);

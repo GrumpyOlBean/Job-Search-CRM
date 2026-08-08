@@ -9,6 +9,8 @@ import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import java.util.List;
 import com.grumpy.job_search_crm.recruiter.entity.Recruiter;
 
@@ -20,6 +22,7 @@ public class Company {
     private Long id;
 
     @OneToMany(mappedBy = "company")
+    @JsonManagedReference
     private List<Recruiter> recruiters;
 
     @NotBlank(message = "Company name is required")
