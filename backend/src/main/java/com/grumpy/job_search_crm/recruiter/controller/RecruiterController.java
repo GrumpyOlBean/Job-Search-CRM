@@ -61,7 +61,6 @@ public class RecruiterController {
 
     @DeleteMapping("/api/companies/{companyId}/recruiters/{recruiterId}")
     public Recruiter deleteRecruiterFromCompany(@PathVariable Long companyId, @PathVariable Long recruiterId) {
-        Recruiter recruiter = recruiterService.getRecruiter(recruiterId);
         return recruiterService.deleteRecruiterFromCompany(companyId, recruiterId);
     }
 }

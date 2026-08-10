@@ -8,14 +8,11 @@ import com.grumpy.job_search_crm.recruiter.entity.Recruiter;
 import com.grumpy.job_search_crm.company.entity.Company;
 import com.grumpy.job_search_crm.company.service.CompanyService;
 
-
 import com.grumpy.job_search_crm.exception.RecruiterEmptyNameException;
 import com.grumpy.job_search_crm.exception.RecruiterNotFoundException;
+import com.grumpy.job_search_crm.exception.RecruiterNotPartOfCompanyException;
 import com.grumpy.job_search_crm.exception.RecruiterAlreadyExistsException;
-import com.grumpy.job_search_crm.exception.RecruiterNotFoundException;
-
 import com.grumpy.job_search_crm.exception.CompanyIdDoesNotExistException;
-import com.grumpy.job_search_crm.exception.CompanyNotFoundException;
 
 @Service
 public class RecruiterService {
@@ -32,7 +29,7 @@ public class RecruiterService {
         return recruiterRepository.findAll();
     }
 
-    public Recruiter getRecruiterByID(Long id) {
+    public Recruiter getRecruiterById(Long id) {
         return recruiterRepository.findById(id)
             .orElseThrow(() -> new RecruiterNotFoundException(id));
     }
@@ -59,7 +56,7 @@ public class RecruiterService {
             throw new RecruiterAlreadyExistsException("Recruiter with name " + recruiter.getName() + " already exists");
         }
 
-        Company existingCompany = companyService.getCompanyByID(companyId);
+        Company existingCompany = companyService.getCompanyById(companyId);
 
         recruiter.setCompany(existingCompany);
         existingCompany.getRecruiters().add(recruiter);
@@ -92,7 +89,7 @@ public class RecruiterService {
         if (companyId == null || companyId <= 0) {
             throw new CompanyIdDoesNotExistException();
         }
-        Company existingCompany = companyService.getCompanyByID(companyId);
+        Company existingCompany = companyService.getCompanyById(companyId);
 
         Recruiter existingRecruiter = recruiterRepository.findById(recruiterId)
                 .orElseThrow(() -> new RecruiterNotFoundException(recruiterId));
@@ -115,13 +112,15 @@ public class RecruiterService {
         if (companyId == null || companyId <= 0) {
             throw new CompanyIdDoesNotExistException();
         }
-        Company existingCompany = companyService.getCompanyByID(companyId);
+        Company existingCompany = companyService.getCompanyById(companyId);
 
         Recruiter existingRecruiter = recruiterRepository.findById(recruiterId)
                 .orElseThrow(() -> new RecruiterNotFoundException(recruiterId));
 
-        if (!existingRecruiter.getCompany().getId().equals(existingCompany.getId())) {
-            throw new IllegalArgumentException("Recruiter does not belong to the specified company");
+        if (existingRecruiter.getCompany() == null 
+            || !existingRecruiter.getCompany().getId()
+                .equals(existingCompany.getId())) {
+                    throw new RecruiterNotPartOfCompanyException(recruiterId, companyId);
         }
 
         existingRecruiter.setCompany(null);
@@ -130,5 +129,4 @@ public class RecruiterService {
 
         return existingRecruiter;
     }
-
 }

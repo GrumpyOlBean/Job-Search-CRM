@@ -170,4 +170,20 @@ public class GlobalExceptionHandler {
                         .body(errorResponse);
         }
 
+        @ExceptionHandler(RecruiterNotPartOfCompanyException.class)
+        public ResponseEntity<ErrorResponse> handleRecruiterNotPartOfCompany(
+                RecruiterNotPartOfCompanyException ex,
+                HttpServletRequest request
+        ) {
+                ErrorResponse errorResponse = new ErrorResponse(
+                        LocalDateTime.now(),
+                        409,
+                        "Recruiter Not Part of Company",
+                        ex.getMessage(),
+                        request.getRequestURI()
+                );
+                return ResponseEntity
+                        .status(HttpStatus.CONFLICT)
+                        .body(errorResponse);
+        }
 }

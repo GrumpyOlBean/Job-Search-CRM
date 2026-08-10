@@ -38,14 +38,18 @@ public class Company {
     @Size(max = 255, message = "Location must be less than 255 characters")
     private String location;
 
+    @Size(max = 1023, message = "Notes must be less than 1023 characters")
+    private String notes;
+
     public Company() {
     }
 
-    public Company(String name, String website, String industry, String location) {
+    public Company(String name, String website, String industry, String location, String notes) {
         this.name = name;
         this.website = website;
         this.industry = industry;
         this.location = location;
+        this.notes = notes;
     }
 
     public Long getId() {
@@ -90,5 +94,13 @@ public class Company {
 
     public void setRecruiters(List<Recruiter> recruiters) {
         this.recruiters = recruiters;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }

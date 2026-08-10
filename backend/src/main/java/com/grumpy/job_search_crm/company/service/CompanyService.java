@@ -28,7 +28,7 @@ public class CompanyService {
         return companyRepository.findAll();
     }
 
-    public Company getCompanyByID(Long id) {
+    public Company getCompanyById(Long id) {
         if (id == null || id <= 0) {
             throw new CompanyIdDoesNotExistException();
         }
@@ -36,8 +36,8 @@ public class CompanyService {
             .orElseThrow(() -> new CompanyNotFoundException(id));
     }
 
-    public List<Recruiter> getRecruitersByCompanyID(Long companyId) {
-        Company company = getCompanyByID(companyId);
+    public List<Recruiter> getRecruitersByCompanyById(Long companyId) {
+        Company company = getCompanyById(companyId);
         return company.getRecruiters();
     }
 

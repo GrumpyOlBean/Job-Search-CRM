@@ -27,8 +27,8 @@ public class CompanyController {
     }
 
     @GetMapping("/{id}")
-    public Company getByID(@PathVariable Long id) {
-        return companyService.getCompanyByID(id);
+    public Company getById(@PathVariable Long id) {
+        return companyService.getCompanyById(id);
     }
 
     /*
@@ -40,7 +40,7 @@ public class CompanyController {
 
     @GetMapping(value = "/search", params = "id")
     public Company searchById(@RequestParam Long id) {
-        return companyService.getCompanyByID(id);
+        return companyService.getCompanyById(id);
     }
     
     @PostMapping
