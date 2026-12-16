@@ -35,7 +35,7 @@ public class RecruiterService {
     }
 
     public Recruiter createRecruiter(Recruiter recruiter) {
-        if (recruiter.getName() == null || recruiter.getName().isEmpty()) {
+        if (!isValidName(recruiter.getName())) {
             throw new RecruiterEmptyNameException();
         }
         
@@ -49,7 +49,7 @@ public class RecruiterService {
         if (companyId == null || companyId <= 0) {
             throw new CompanyIdDoesNotExistException();
         }
-        if (recruiter.getName() == null || recruiter.getName().isEmpty()) {
+        if (!isValidName(recruiter.getName())) {
             throw new RecruiterEmptyNameException();
         }
         if (recruiterRepository.findByName(recruiter.getName()).isPresent()) {
@@ -72,7 +72,7 @@ public class RecruiterService {
         Recruiter existingRecruiter = recruiterRepository.findById(id)
                 .orElseThrow(() -> new RecruiterNotFoundException(id));
 
-        if (recruiter.getName() != null) {
+        if (isValidName(recruiter.getName())) {
             existingRecruiter.setName(recruiter.getName());
         }
         if (recruiter.getEmail() != null) {
@@ -128,5 +128,9 @@ public class RecruiterService {
         recruiterRepository.save(existingRecruiter);
 
         return existingRecruiter;
+    }
+
+    private boolean isValidName(String name) {
+        return name != null && !name.trim().isEmpty();
     }
 }

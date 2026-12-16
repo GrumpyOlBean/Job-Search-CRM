@@ -46,8 +46,7 @@ public class Recruiter {
     public Recruiter() {
     }
 
-    public Recruiter(Long id, String name, String email, String linkedInProfile, String phoneNumber, String notes) {
-        this.id = id;
+    public Recruiter(String name, String email, String linkedInProfile, String phoneNumber, String notes) {
         this.name = name;
         this.email = email;
         this.linkedInProfile = linkedInProfile; 
