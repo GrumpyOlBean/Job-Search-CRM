@@ -10,9 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.grumpy.job_search_crm.company.entity.Company;
 import com.grumpy.job_search_crm.company.service.CompanyService;
-import com.grumpy.job_search_crm.exception.CompanyDuplicateException;
-import com.grumpy.job_search_crm.exception.CompanyEmptyNameException;
-import com.grumpy.job_search_crm.exception.CompanyIdDoesNotExistException;
 import com.grumpy.job_search_crm.exception.CompanyNotFoundException;
 import com.grumpy.job_search_crm.exception.RecruiterEmptyNameException;
 import com.grumpy.job_search_crm.exception.RecruiterNotFoundException;
