@@ -50,6 +50,8 @@ public class Company {
         this.industry = industry;
         this.location = location;
         this.notes = notes;
+
+        recruiters = new java.util.ArrayList<>();
     }
 
     public Long getId() {

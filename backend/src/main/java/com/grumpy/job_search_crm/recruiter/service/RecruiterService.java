@@ -46,17 +46,14 @@ public class RecruiterService {
     }
 
     public Recruiter createRecruiter(Long companyId, Recruiter recruiter) {
-        if (companyId == null || companyId <= 0) {
-            throw new CompanyIdDoesNotExistException();
-        }
+        Company existingCompany = companyService.getCompanyById(companyId);
+        
         if (!isValidName(recruiter.getName())) {
             throw new RecruiterEmptyNameException();
         }
         if (recruiterRepository.findByName(recruiter.getName()).isPresent()) {
             throw new RecruiterAlreadyExistsException("Recruiter with name " + recruiter.getName() + " already exists");
         }
-
-        Company existingCompany = companyService.getCompanyById(companyId);
 
         recruiter.setCompany(existingCompany);
         existingCompany.getRecruiters().add(recruiter);
@@ -86,9 +83,6 @@ public class RecruiterService {
     }
 
     public Recruiter addExistingRecruiterToCompany(Long companyId, Long recruiterId) {
-        if (companyId == null || companyId <= 0) {
-            throw new CompanyIdDoesNotExistException();
-        }
         Company existingCompany = companyService.getCompanyById(companyId);
 
         Recruiter existingRecruiter = recruiterRepository.findById(recruiterId)
