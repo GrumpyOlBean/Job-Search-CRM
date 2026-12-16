@@ -40,7 +40,6 @@ public class CompanyService {
         Company company = getCompanyById(companyId);
         return company.getRecruiters();
     }
-
     
     public Company getCompanyByName(String name) {
         if (!isValidName(name)) {
@@ -48,15 +47,14 @@ public class CompanyService {
         }
         return companyRepository.findByName(name)
             .orElseThrow(() -> new CompanyNotFoundException(name));
-    }
-    
+    }    
 
     public Company createCompany(Company company) {
         if (!isValidName(company.getName())) {
             throw new CompanyEmptyNameException();
         }
 
-        if (companyRepository.findByName(company.getName()).isPresent()) {
+        if (isDuplicateName(company.getName())) {
             throw new CompanyDuplicateException(company.getName());
         }
 
@@ -66,6 +64,12 @@ public class CompanyService {
     public Company updateCompany(Long id, Company company) {
         Company existingCompany = companyRepository.findById(id)
                 .orElseThrow(() -> new CompanyNotFoundException(id));
+        if (!isValidName(company.getName())) {
+            throw new CompanyEmptyNameException();
+        }
+        if (isDuplicateName(company.getName())) {
+            throw new CompanyDuplicateException(company.getName());
+        }
 
         if(company.getName() != null) {
             existingCompany.setName(company.getName());
@@ -96,5 +100,14 @@ public class CompanyService {
 
     private boolean isValidName(String name) {
         return name != null && !name.trim().isEmpty();
+    }
+
+    private boolean isDuplicateName(String name) {
+        for (Company company : companyRepository.findAll()) {
+            if (company.getName().equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
