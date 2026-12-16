@@ -41,18 +41,18 @@ public class CompanyService {
         return company.getRecruiters();
     }
 
-    /*
+    
     public Company getCompanyByName(String name) {
-        if (name == null || name.isEmpty()) {
-            throw new EmptyCompanyNameException();
+        if (!isValidName(name)) {
+            throw new CompanyEmptyNameException();
         }
         return companyRepository.findByName(name)
             .orElseThrow(() -> new CompanyNotFoundException(name));
     }
-     */
+    
 
-    public Company CreateCompany(Company company) {
-        if (company.getName() == null || company.getName().isEmpty()) {
+    public Company createCompany(Company company) {
+        if (!isValidName(company.getName())) {
             throw new CompanyEmptyNameException();
         }
 
@@ -63,7 +63,7 @@ public class CompanyService {
         return companyRepository.save(company);
     }
 
-    public Company UpdateCompany(Long id, Company company) {
+    public Company updateCompany(Long id, Company company) {
         Company existingCompany = companyRepository.findById(id)
                 .orElseThrow(() -> new CompanyNotFoundException(id));
 
@@ -92,5 +92,9 @@ public class CompanyService {
         companyRepository.delete(existingCompany);
         
         return existingCompany;
+    }
+
+    private boolean isValidName(String name) {
+        return name != null && !name.trim().isEmpty();
     }
 }
